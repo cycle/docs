@@ -26,7 +26,7 @@ For Laravel developers seeking a DataMapper ORM solution, the Laravel Cycle ORM 
 
 ## Webman
 
-Webman is an ultra-fast, Workerman-based PHP framework designed for high-performance, long-running applications. The community-maintained `klobanov/webman-cycle-orm` package integrates Cycle ORM 2.x into Webman, providing a coroutine-safe implementation of the data-mapper and unit-of-work patterns. The integration is built for the realities of a long-running framework: database connections and ORM heaps are isolated per request/coroutine, with support for Workerman Fibers, Swoole and Swow runtimes, and a choice of connection strategies — per-context, pooled, or process-shared.
+For Webman framework based on Workerman you're can also using our high efficient DataMapper ORM by community-maintained plugin `klobanov/webman-cycle-orm`. The integration is built for the realities of a long-running framework: database connections and ORM heaps are isolated per request/coroutine, with support for Workerman Fibers, Swoole and Swow runtimes, and a choice of connection strategies — per-context, pooled, or process-shared.
 
 - **GitHub Repository**: [lobanovkirill/webman-cycle-orm](https://github.com/lobanovkirill/webman-cycle-orm)
 - **Documentation**: [Setup and Configuration](https://github.com/lobanovkirill/webman-cycle-orm/blob/main/README.md)
