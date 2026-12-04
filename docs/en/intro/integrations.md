@@ -24,13 +24,6 @@ For Laravel developers seeking a DataMapper ORM solution, the Laravel Cycle ORM 
 - **GitHub Repository**: [wayofdev/laravel-cycle-orm-adapter](https://github.com/wayofdev/laravel-cycle-orm-adapter)
 - **Documentation**: [Setup and Configuration](https://laravel-cycle-orm-adapter.wayof.dev)
 
-## Webman
-
-For Webman framework based on Workerman you're can also using our high efficient DataMapper ORM by community-maintained plugin `klobanov/webman-cycle-orm`. The integration is built for the realities of a long-running framework: database connections and ORM heaps are isolated per request/coroutine, with support for Workerman Fibers, Swoole and Swow runtimes, and a choice of connection strategies — per-context, pooled, or process-shared.
-
-- **GitHub Repository**: [lobanovkirill/webman-cycle-orm](https://github.com/lobanovkirill/webman-cycle-orm)
-- **Documentation**: [Setup and Configuration](https://github.com/lobanovkirill/webman-cycle-orm/blob/main/README.md)
-
 ## Contributing
 
 Cycle ORM's integration ecosystem is continuously evolving, thanks to the contributions from the community. If you have developed an integration package for Cycle ORM or wish to contribute to existing packages, we encourage you to share your work with the community. For more information on contributing, please refer to our [contribution guidelines](/docs/en/contributing.md).
