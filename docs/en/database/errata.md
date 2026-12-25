@@ -128,6 +128,28 @@ SQLServer includes a fallback mechanism to limit your selection without orderBy 
 
 > SQLServer is optimized to work with 12+ versions of [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server/).
 
+### Oracle Driver
+
+The Oracle driver is available since `cycle/database` v2.25.0 and requires the `pdo_oci` extension. It is tested with
+Oracle Database 21c XE and 23ai Free.
+
+- `pdo_oci` has no `lastInsertId()`, so the driver reads generated keys with `RETURNING ... INTO`. Keys and
+  `returning()` columns come back for single-row inserts only, and an upsert does not accept `returning()`.
+- Oracle stores an empty string as `NULL`.
+- Unquoted identifiers are uppercased by Oracle. The DBAL quotes all identifiers, so raw SQL must quote them too:
+  `SELECT "id" FROM "users"`, not `SELECT id FROM users`. A raw `SELECT` without a table needs `FROM DUAL`.
+- Integer types map to `NUMBER(n)`, `boolean` to `NUMBER(1)`, `text` and `json` to `CLOB`, `binary` to `BLOB`, and
+  `time` to `VARCHAR2(8)`. Enums become `CHECK` constraints. A `binary` value can be written up to 16383 bytes.
+- Foreign keys support `ON DELETE` (`CASCADE`, `SET NULL`, `NO ACTION`) but not `ON UPDATE`; the `onUpdate()` setting
+  is ignored. A foreign key needs a unique constraint on the referenced columns, so a unique index without sort
+  directions is created as a unique constraint.
+- Changing a column type that Oracle cannot convert in place (for example `string` to `text`) rebuilds the column
+  through a temporary one and recreates its indexes and foreign keys.
+- Only `READ COMMITTED` and `SERIALIZABLE` isolation levels exist: `READ UNCOMMITTED` runs as `READ COMMITTED`,
+  `REPEATABLE READ` as `SERIALIZABLE`.
+- DDL statements commit the current transaction implicitly, so schema changes cannot be rolled back.
+- Upserts compile to `MERGE`, `EXCEPT` to `MINUS`.
+
 ### SQLite Driver
 
 SQLite DBMS does not support a set of table altering operations, to address some of the schema migrations will be
