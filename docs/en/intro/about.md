@@ -29,7 +29,7 @@ objects, support attribute declarations, and proxies via extensions.
 - hackable: persist strategies, mappers, relations, transactions
 - works with directed graphs and cyclic graphs using command chains
 - designed to work in long-running applications: immutable service core, disposable UoW
-- supports MySQL, MariaDB, PostgresSQL, SQLServer, SQLite
+- supports MySQL, MariaDB, PostgresSQL, SQLServer, Oracle, SQLite
 - schema scaffolding, introspection, migrations and debugging
 - supports global query scopes, UUIDs as PK, soft deletes and auto timestamps
 - custom column types, FKs to non-primary columns
