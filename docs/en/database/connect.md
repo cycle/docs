@@ -181,6 +181,30 @@ For `SQLServer`:
 ),
 ```
 
+For `Oracle` (since `cycle/database` v2.25.0, requires the `pdo_oci` extension):
+
+```php
+'oracle' => new Config\OracleDriverConfig(
+    connection: new Config\Oracle\TcpConnectionConfig(
+        service: 'FREEPDB1',
+        host: '127.0.0.1',
+        port: 1521,
+        user: 'spiral',
+        password: '',
+    ),
+    queryCache: true,
+),
+
+'oracle_dsn' => new Config\OracleDriverConfig(
+    connection: new Config\Oracle\DsnConnectionConfig(
+        dsn: 'oci:dbname=//127.0.0.1:1521/FREEPDB1;charset=AL32UTF8',
+        user: 'spiral',
+        password: '',
+    ),
+    queryCache: true,
+),
+```
+
 > **Note**
 > Make sure to install the proper PDO extensions!
 

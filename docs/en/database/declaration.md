@@ -746,6 +746,8 @@ $posts->foreign('user_id', false) // false = don't create index
 // Example: Cannot have mutual CASCADE relationships
 // Table A -> CASCADE -> Table B
 // Table B -> CASCADE -> Table A  // May be rejected
+
+// Oracle has no ON UPDATE actions: onUpdate() is ignored there.
 ```
 
 ## Schema Modification
@@ -1216,5 +1218,6 @@ When altering column types, be aware of database-specific conversion limitations
 - PostgreSQL: Stricter type checking
 - SQLite: Very flexible (dynamic typing)
 - SQL Server: Moderate strictness
+- Oracle: Strict; a type change it cannot apply in place rebuilds the column
 
 Always test schema changes in a non-production environment first.

@@ -5,7 +5,7 @@ database access rather than trying to get 100% of the specific DBMS feature set.
 
 However, you can always use direct queries to bypass the spiral abstractions.
 
-> Spiral DBAL supports MySQL, MariaDB, SQLite, PostgresSQL, and SQLServer (Windows) databases.
+> Spiral DBAL supports MySQL, MariaDB, SQLite, PostgresSQL, SQLServer (Windows), and Oracle databases.
 
 ## Installation
 
