@@ -205,6 +205,32 @@ For `Oracle` (since `cycle/database` v2.25.0, requires the `pdo_oci` extension):
 ),
 ```
 
+For `Firebird` (since `cycle/database` v2.25.0, requires Firebird 5+ and PHP 8.4+ with the `pdo_firebird` extension):
+
+```php
+'firebird' => new Config\FirebirdDriverConfig(
+    connection: new Config\Firebird\TcpConnectionConfig(
+        database: '/var/lib/firebird/data/spiral.fdb', // file path on the server or alias from databases.conf
+        host: '127.0.0.1',
+        port: 3050,
+        user: 'spiral',
+        password: '',
+    ),
+    queryCache: true,
+),
+
+'firebird_dsn' => new Config\FirebirdDriverConfig(
+    connection: new Config\Firebird\DsnConnectionConfig(
+        dsn: 'firebird:dbname=127.0.0.1/3050:/var/lib/firebird/data/spiral.fdb;charset=UTF8',
+        user: 'spiral',
+        password: '',
+    ),
+    queryCache: true,
+),
+```
+
+`Firebird\TcpConnectionConfig` also accepts `charset` (`UTF8` by default) and `role`.
+
 > **Note**
 > Make sure to install the proper PDO extensions!
 
