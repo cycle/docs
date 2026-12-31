@@ -150,6 +150,41 @@ Oracle Database 21c XE and 23ai Free.
 - DDL statements commit the current transaction implicitly, so schema changes cannot be rolled back.
 - Upserts compile to `MERGE`, `EXCEPT` to `MINUS`.
 
+### Firebird Driver
+
+The Firebird driver is available since `cycle/database` v2.25.0. It requires Firebird 5 or later and PHP 8.4+ with the
+`pdo_firebird` extension. It is tested with Firebird 5.
+
+- `pdo_firebird` has no `lastInsertId()`, so the driver reads generated keys with `RETURNING`. Primary keys are
+  `IDENTITY` columns.
+- Firebird inserts one row per statement. A multi-row insert or upsert runs the rows one by one in a transaction and
+  returns the result of the first row. Upserts compile to `MERGE` and do not accept `returning()`.
+- The DBAL quotes all identifiers, so they keep their case. Raw SQL must quote them too: `SELECT "id" FROM "users"`,
+  not `SELECT id FROM users`. A raw `SELECT` without a table needs `FROM RDB$DATABASE`. A name takes up to 63
+  characters; longer generated index and foreign key names are hashed.
+- `text` and `json` map to `BLOB SUB_TYPE TEXT`, `binary` to `BLOB SUB_TYPE BINARY`, `uuid` and `ulid` to `VARCHAR`.
+  Enums become `CHECK` constraints. A BLOB column cannot be indexed.
+- A timestamp keeps 1/10000 of a second: microseconds are cut to four digits.
+- An index key takes up to about a quarter of the page size (8 KB by default), and a `UTF8` character counts as
+  4 bytes. A long `string` column, or several in one index, may not fit.
+- JSON queries (`whereJson()` and the like, `orderBy()` by a JSON path) are not supported. There is no `INTERSECT` and
+  `EXCEPT`.
+- `forUpdate()` compiles to `FOR UPDATE WITH LOCK`.
+- A table cannot be renamed.
+- A unique index is created as a unique constraint, so a foreign key can reference it; all its columns must be sorted
+  in one direction. A foreign key lists the referenced columns in the order of the referenced key.
+- DDL is transactional: a schema change made in a transaction is rolled back with it. Until the transaction commits,
+  its queries see a changed column as it was.
+- Changing a column type that Firebird cannot convert in place (for example `string` to `integer`) rebuilds the
+  column through a temporary one and recreates its keys and indexes. Inside a transaction a rebuild works only on an
+  empty table and not in a `SERIALIZABLE` transaction.
+- `READ UNCOMMITTED` runs as `READ COMMITTED`.
+- `cursor()` works only inside a transaction.
+- In autocommit mode `pdo_firebird` keeps a transaction open, and the tables it has read stay in use: DDL from another
+  connection waits for them with no timeout. The driver releases its own connection before DDL, but long-running
+  processes connected to the same database (for example RoadRunner workers) can hold a migration until they
+  disconnect.
+
 ### SQLite Driver
 
 SQLite DBMS does not support a set of table altering operations, to address some of the schema migrations will be

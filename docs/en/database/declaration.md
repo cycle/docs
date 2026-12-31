@@ -208,6 +208,7 @@ $schema->datetime('event_occurred_at', 6); // Stores up to microseconds
 // - MySQL: datetime(6) stores up to 6 decimal places
 // - PostgreSQL: timestamp(6) with time zone
 // - SQL Server: datetime2(6) instead of datetime
+// - Firebird: timestamp always keeps 4 decimal places, the size is ignored
 ```
 
 **Timezone Behavior:**
@@ -748,6 +749,9 @@ $posts->foreign('user_id', false) // false = don't create index
 // Table B -> CASCADE -> Table A  // May be rejected
 
 // Oracle has no ON UPDATE actions: onUpdate() is ignored there.
+
+// Firebird references only a primary key or a unique constraint,
+// listing the columns in the order of that key.
 ```
 
 ## Schema Modification
@@ -1219,5 +1223,7 @@ When altering column types, be aware of database-specific conversion limitations
 - SQLite: Very flexible (dynamic typing)
 - SQL Server: Moderate strictness
 - Oracle: Strict; a type change it cannot apply in place rebuilds the column
+- Firebird: Strict; a type change it cannot apply in place rebuilds the column, and inside a transaction only on an
+  empty table
 
 Always test schema changes in a non-production environment first.
